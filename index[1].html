@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PaintView – Online Art Gallery</title>
+    <meta
+      name="description"
+      content="Discover Art. Experience Creativity. Explore curated fine art paintings at PaintView online art gallery."
+    />
+    <meta property="og:title" content="PaintView – Online Art Gallery" />
+    <meta
+      property="og:description"
+      content="Discover Art. Experience Creativity. Explore curated fine art paintings at PaintView online art gallery."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="site-header" id="top">
+      <div class="container header-inner">
+        <a href="#home" class="brand-logo" aria-label="PaintView Home">PaintView</a>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menuToggle"
+          aria-expanded="false"
+          aria-controls="primaryNav"
+          aria-label="Toggle navigation menu"
+        >
+          <span class="menu-bar"></span>
+          <span class="menu-bar"></span>
+          <span class="menu-bar"></span>
+        </button>
+
+        <nav class="primary-nav" id="primaryNav" aria-label="Primary Navigation">
+          <a href="#home" class="nav-link">Home</a>
+          <a href="#gallery" class="nav-link">Gallery</a>
+          <a href="#about" class="nav-link">About</a>
+          <a href="#contact" class="nav-link">Contact</a>
+        </nav>
+
+        <div class="header-action">
+          <a href="#gallery" class="header-cta">View Collection</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero-section" id="home">
+        <div class="container hero-grid">
+          <div class="hero-content">
+            <p class="hero-tagline">Discover Art. Experience Creativity.</p>
+            <h1 class="hero-title">Every Painting Tells a Story</h1>
+            <p class="hero-description">
+              Step into a curated digital salon of timeless landscapes, luminous still lifes, and
+              expressive contemporary brushwork. Explore the nuance of pigment, light, and form
+              from acclaimed studios.
+            </p>
+            <div class="hero-actions">
+              <button type="button" class="btn-primary" id="exploreGalleryBtn">
+                Explore Gallery
+              </button>
+              <a href="#about" class="btn-secondary">About PaintView</a>
+            </div>
+          </div>
+
+          <div class="hero-showcase" aria-label="Featured exhibition preview">
+            <figure class="hero-frame">
+              <div class="hero-image-wrap">
+                <img
+                  src="src/assets/images/painting_golden_harbor_1796469535231.jpg"
+                  alt="Golden Hour at Amalfi Harbor oil painting by Elena Vance"
+                  referrerpolicy="no-referrer"
+                />
+              </div>
+              <figcaption class="hero-caption">
+                <span class="hero-caption-title">Golden Hour at Amalfi Harbor</span>
+                <span class="hero-caption-meta">Elena Vance · Oil on Canvas</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="gallery-section" id="gallery">
+        <div class="container">
+          <div class="section-header">
+            <p class="section-kicker">Curated Exhibition</p>
+            <h2 class="section-title">The PaintView Collection</h2>
+            <p class="section-subtitle">
+              Browse individual works in the featured viewer below or explore the full six-piece
+              gallery grid.
+            </p>
+          </div>
+
+          <div class="featured-viewer" aria-label="Featured Painting Viewer">
+            <figure class="featured-figure" id="featuredFigure">
+              <div class="featured-image-box">
+                <img
+                  id="featuredImage"
+                  src="src/assets/images/painting_golden_harbor_1796469535231.jpg"
+                  alt="Golden Hour at Amalfi Harbor by Elena Vance"
+                  referrerpolicy="no-referrer"
+                />
+                <div class="image-fallback" aria-hidden="true">
+                  <span>Artwork Preview</span>
+                </div>
+              </div>
+              <figcaption class="featured-details">
+                <div class="featured-text">
+                  <p class="featured-counter-label">
+                    Featured Piece &middot;
+                    <span id="paintingCounter" class="counter-value">1 / 6</span>
+                  </p>
+                  <h3 class="featured-title" id="featuredTitle">Golden Hour at Amalfi Harbor</h3>
+                  <p class="featured-artist" id="featuredArtist">Elena Vance</p>
+                  <p class="featured-medium" id="featuredMedium">Oil on Belgian linen · 90 × 120 cm</p>
+                </div>
+
+                <div class="viewer-controls">
+                  <button
+                    type="button"
+                    class="btn-nav"
+                    id="prevBtn"
+                    aria-label="Previous painting"
+                  >
+                    &larr; Previous
+                  </button>
+                  <button
+                    type="button"
+                    class="btn-nav btn-nav-next"
+                    id="nextBtn"
+                    aria-label="Next painting"
+                  >
+                    Next &rarr;
+                  </button>
+                </div>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="gallery-grid" id="galleryGrid">
+            <figure class="painting-card is-active" data-index="0" tabindex="0">
+              <div class="painting-frame">
+                <img
+                  src="src/assets/images/painting_golden_harbor_1796469535231.jpg"
+                  alt="Golden Hour at Amalfi Harbor painting by Elena Vance"
+                  referrerpolicy="no-referrer"
+                />
+                <div class="image-fallback" aria-hidden="true">
+                  <span>Golden Hour at Amalfi Harbor</span>
+                </div>
+              </div>
+              <figcaption class="painting-caption">
+                <h3 class="painting-title">Golden Hour at Amalfi Harbor</h3>
+                <p class="painting-artist">Elena Vance</p>
+              </figcaption>
+            </figure>
+
+            <figure class="painting-card" data-index="1" tabindex="0">
+              <div class="painting-frame">
+                <img
+                  src="src/assets/images/painting_misty_birch_1796469535351.jpg"
+                  alt="Whispering Birch Forest painting by Julian Mercer"
+                  referrerpolicy="no-referrer"
+                />
+                <div class="image-fallback" aria-hidden="true">
+                  <span>Whispering Birch Forest</span>
+                </div>
+              </div>
+              <figcaption class="painting-caption">
+                <h3 class="painting-title">Whispering Birch Forest</h3>
+                <p class="painting-artist">Julian Mercer</p>
+              </figcaption>
+            </figure>
+
+            <figure class="painting-card" data-index="2" tabindex="0">
+              <div class="painting-frame">
+                <img
+                  src="src/assets/images/painting_botanical_still_1796469535290.jpg"
+                  alt="Still Life with Pomegranates & Brass painting by Clara Moreau"
+                  referrerpolicy="no-referrer"
+                />
+                <div class="image-fallback" aria-hidden="true">
+                  <span>Still Life with Pomegranates &amp; Brass</span>
+                </div>
+              </div>
+              <figcaption class="painting-caption">
+                <h3 class="painting-title">Still Life with Pomegranates &amp; Brass</h3>
+                <p class="painting-artist">Clara Moreau</p>
+              </figcaption>
+            </figure>
+
+            <figure class="painting-card" data-index="3" tabindex="0">
+              <div class="painting-frame">
+                <img
+                  src="src/assets/images/painting_abstract_ochre_1796469536270.jpg"
+                  alt="Solstice in Ochre & Umber painting by Soren Lindqvist"
+                  referrerpolicy="no-referrer"
+                />
+                <div class="image-fallback" aria-hidden="true">
+                  <span>Solstice in Ochre &amp; Umber</span>
+                </div>
+              </div>
+              <figcaption class="painting-caption">
+                <h3 class="painting-title">Solstice in Ochre &amp; Umber</h3>
+                <p class="painting-artist">Soren Lindqvist</p>
+              </figcaption>
+            </figure>
+
+            <figure class="painting-card" data-index="4" tabindex="0">
+              <div class="painting-frame">
+                <img
+                  src="src/assets/images/painting_venetian_canal_1796469536739.jpg"
+                  alt="Nocturne on the Grand Canal painting by Matteo Bellini"
+                  referrerpolicy="no-referrer"
+                />
+                <div class="image-fallback" aria-hidden="true">
+                  <span>Nocturne on the Grand Canal</span>
+                </div>
+              </div>
+              <figcaption class="painting-caption">
+                <h3 class="painting-title">Nocturne on the Grand Canal</h3>
+                <p class="painting-artist">Matteo Bellini</p>
+              </figcaption>
+            </figure>
+
+            <figure class="painting-card" data-index="5" tabindex="0">
+              <div class="painting-frame">
+                <img
+                  src="src/assets/images/painting_alpine_meadow_1796469536969.jpg"
+                  alt="Highland Meadow After Rain painting by Anya Rostova"
+                  referrerpolicy="no-referrer"
+                />
+                <div class="image-fallback" aria-hidden="true">
+                  <span>Highland Meadow After Rain</span>
+                </div>
+              </div>
+              <figcaption class="painting-caption">
+                <h3 class="painting-title">Highland Meadow After Rain</h3>
+                <p class="painting-artist">Anya Rostova</p>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="about-section" id="about">
+        <div class="container about-grid">
+          <div class="about-heading-col">
+            <p class="section-kicker">Our Mission</p>
+            <h2 class="section-title">About PaintView</h2>
+          </div>
+
+          <div class="about-body-col">
+            <p class="about-lead">
+              PaintView is an online platform where people can explore and appreciate different
+              styles of paintings and artwork from the comfort of any screen.
+            </p>
+            <p class="about-text">
+              From classical chiaroscuro still lifes and atmospheric landscapes to bold
+              contemporary abstractions, our digital gallery brings thoughtful curation together with
+              unhurried viewing. Every brushstroke preserves a moment of light, memory, and human
+              imagination—inviting visitors to pause, look closer, and connect with the stories
+              behind each canvas.
+            </p>
+            <dl class="about-highlights">
+              <div class="highlight-item">
+                <dt>Curated Works</dt>
+                <dd>Six distinct genres spanning landscape, nocturne, still life, and abstraction.</dd>
+              </div>
+              <div class="highlight-item">
+                <dt>Open Access</dt>
+                <dd>Designed for effortless discovery across desktop, tablet, and mobile screens.</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <section class="contact-section" id="contact">
+        <div class="container contact-grid">
+          <div class="contact-intro">
+            <p class="section-kicker">Visitor Inquiries</p>
+            <h2 class="section-title">Get in Touch</h2>
+            <p class="contact-description">
+              Have a question about an exhibition piece, artist background, or curatorial
+              submission? Send us a message and our gallery team will respond thoughtfully.
+            </p>
+            <div class="contact-details">
+              <p><strong>Gallery Hours</strong> · Open Online Daily</p>
+              <p><strong>Curatorial Desk</strong> · hello@paintviewgallery.com</p>
+            </div>
+          </div>
+
+          <form class="contact-form" id="contactForm" novalidate>
+            <div class="form-group">
+              <label for="fullName" class="form-label">Full Name</label>
+              <input
+                type="text"
+                id="fullName"
+                name="fullName"
+                class="form-input"
+                placeholder="e.g., Clara Henderson"
+                autocomplete="name"
+                required
+              />
+              <p class="error-message" id="fullNameError" role="alert"></p>
+            </div>
+
+            <div class="form-group">
+              <label for="email" class="form-label">Email Address</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                class="form-input"
+                placeholder="e.g., clara@example.com"
+                autocomplete="email"
+                required
+              />
+              <p class="error-message" id="emailError" role="alert"></p>
+            </div>
+
+            <div class="form-group">
+              <label for="subject" class="form-label">Subject</label>
+              <input
+                type="text"
+                id="subject"
+                name="subject"
+                class="form-input"
+                placeholder="Exhibition inquiry or feedback"
+                required
+              />
+              <p class="error-message" id="subjectError" role="alert"></p>
+            </div>
+
+            <div class="form-group">
+              <label for="message" class="form-label">Message</label>
+              <textarea
+                id="message"
+                name="message"
+                rows="4"
+                class="form-input form-textarea"
+                placeholder="Write your message (at least 10 characters)..."
+                required
+              ></textarea>
+              <p class="error-message" id="messageError" role="alert"></p>
+            </div>
+
+            <button type="submit" class="btn-primary btn-submit">Send Message</button>
+
+            <div class="form-success" id="formSuccess" role="status" aria-live="polite" hidden>
+              Thank you for reaching out to PaintView. Your message has been received!
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <a href="#home" class="footer-logo">PaintView</a>
+          <p class="footer-description">
+            Discover Art. Experience Creativity. An online gallery dedicated to showcasing expressive
+            paintings and timeless visual storytelling.
+          </p>
+        </div>
+
+        <nav class="footer-nav" aria-label="Footer Navigation">
+          <a href="#home" class="footer-link">Home</a>
+          <a href="#gallery" class="footer-link">Gallery</a>
+          <a href="#about" class="footer-link">About</a>
+          <a href="#contact" class="footer-link">Contact</a>
+        </nav>
+      </div>
+
+      <div class="container footer-bottom">
+        <p class="copyright">&copy; 2026 PaintView. All Rights Reserved.</p>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
